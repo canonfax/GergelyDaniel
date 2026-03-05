@@ -1,4 +1,7 @@
-class Library {
+import { Book } from "./Book";
+import { ILibrary } from "../Interfaces/ILibrary";
+
+export class Library implements ILibrary {
     private books: Book[] = [];
 
     addBook(book: Book): void {
@@ -13,9 +16,7 @@ class Library {
         return this.books.find(book => book.id === id);
     }
 
-    listAllBooks(): void {
-        this.books.forEach(book => {
-            console.log(`${book.title} - ${book.author} (${book.price} Ft)`);
-        });
+    listAllBooks(): Book[] {
+        return this.books;
     }
 }

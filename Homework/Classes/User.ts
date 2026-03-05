@@ -1,22 +1,18 @@
-class User {
-    userId: string;
-    name: string;
-    email: string;
+import { Library } from "./Library";
+import { Book } from "./Book";
 
-    constructor(userId: string, name: string, email: string) {
-        this.userId = userId;
-        this.name = name;
-        this.email = email;
-    }
+export class User {
+    constructor(
+        public userId: string,
+        public name: string,
+        public email: string
+    ) {}
 
-    borrowBook(library: Library, bookId: string): void {
+    borrowBook(library: Library, bookId: string): Book | undefined {
         const book = library.findBookById(bookId);
-
         if (book) {
-            console.log(`${this.name} kikölcsönözte: ${book.title}`);
             library.removeBook(bookId);
-        } else {
-            console.log("A könyv nem található.");
         }
+        return book;
     }
 }
